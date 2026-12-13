@@ -1,0 +1,62 @@
+;
+; IOCTL_calc.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System ; TODO: specify appropriate Class
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318} ; TODO: specify appropriate ClassGuid
+Provider    = %ManufacturerName%
+CatalogFile = IOCTL_calc.cat
+DriverVer   = ; TODO: set DriverVer in stampinf property pages
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+IOCTL_calc.sys = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%IOCTL_calc.DeviceDesc% = IOCTL_calc_Device, Root\IOCTL_calc ; TODO: edit hw-id
+
+[IOCTL_calc_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+IOCTL_calc.sys
+
+;-------------- Service installation
+[IOCTL_calc_Device.NT.Services]
+AddService = IOCTL_calc,%SPSVCINST_ASSOCSERVICE%, IOCTL_calc_Service_Inst
+
+; -------------- IOCTL_calc driver install sections
+[IOCTL_calc_Service_Inst]
+DisplayName    = %IOCTL_calc.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\IOCTL_calc.sys
+
+[IOCTL_calc_Device.NT.Wdf]
+KmdfService = IOCTL_calc, IOCTL_calc_wdfsect
+
+[IOCTL_calc_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "<Your manufacturer name>" ;TODO: Replace with your manufacturer name
+DiskName = "IOCTL_calc Installation Disk"
+IOCTL_calc.DeviceDesc = "IOCTL_calc Device"
+IOCTL_calc.SVCDESC = "IOCTL_calc Service"
