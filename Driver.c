@@ -35,7 +35,6 @@ NTSTATUS KernelFunction(_In_ PDEVICE_OBJECT DeviceObject, _In_ PIRP Irp) {
 	PINPUT_NUMBERS Pnumbers;
 	WCHAR buffer[32];
 	UNICODE_STRING sumchar;
-	PINPUT_NUMBERS Pnumbers;
 	PVOID outbuf;
 	sumchar.Buffer = buffer;
 	sumchar.MaximumLength = sizeof(buffer);
